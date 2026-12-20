@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "ViolaApex",
+  "short_name": "ViolaApex",
+  "description": "Workout programming and performance tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "orientation": "any",
+  "categories": ["fitness", "health", "sports"],
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
