@@ -1,5 +1,31 @@
-const CACHE='violaapex-v0.1.0';
-const FILES=['./','./index.html','./app.js','./manifest.webmanifest','./icon.svg'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('violaapex-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',event=>{const r=event.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(r);if(response.ok)await cache.put(r,response.clone());return response}catch{const hit=await cache.match(r);if(hit)return hit;if(r.mode==='navigate')return await cache.match('./index.html')||new Response('Offline',{status:503});return new Response('Offline',{status:503})}})())});
+const prefix = "violaapex-" + self.registration.scope;
+const cacheName = prefix + "0.1.0-2";
+const core = ["./","./index.html","./app.js","./manifest.webmanifest","./icon.svg",
+  "./apple-touch-icon.png","./icon-192.png","./icon-512.png"];
+
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(cacheName).then(cache =>
+    cache.addAll(core.map(path => new Request(path, {cache:"reload"})))));
+});
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith(prefix) && key !== cacheName) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    const hit = await cache.match(request, {ignoreSearch:true});
+    if (hit) return hit;
+    try { return await fetch(request); }
+    catch {
+      if (request.mode === "navigate") return cache.match("./index.html");
+      return new Response("Offline", {status:503});
+    }
+  })());
+});
