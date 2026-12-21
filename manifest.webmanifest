@@ -2,7 +2,7 @@
   "id": "./",
   "name": "ViolaApex",
   "short_name": "ViolaApex",
-  "description": "Workout programming and performance tracking.",
+  "description": "Trainer dashboard, client programming, live group coaching and workout tracking.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

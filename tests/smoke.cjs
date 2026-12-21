@@ -16,14 +16,14 @@ const context = vm.createContext({
     ...Array.from({length:1000},(_,i)=>({id:i+1,name:"Movement "+i}))
   ]})
 });
-const app=read("app.js");
+const app=["storage","studio","classes","reviews","coach","portal","app"].map(x=>read(x+".js")).join("\n");
 new vm.Script(app);
 vm.runInContext(app.slice(0,app.lastIndexOf("init();")),context);
 async function workflow(){
   let snapshot;
   save=async(next=state)=>{snapshot=structuredClone(next);return true};
   render();
-  assert.match($("app").innerHTML,/Ready to train/);
+  assert.match($("app").innerHTML,/Coach dashboard/);
   console.log(starter.length,"starter exercises");
   newProgram();
   resizeProgram({value:16,checkValidity:()=>true});

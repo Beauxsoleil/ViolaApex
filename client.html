@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ViolaApex"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ViolaApex · Client</title><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+:root{--bg:#09090b;--card:#151517;--raised:#202023;--line:#2c2c30;--orange:#ff6500;--bright:#ff893b;--text:#fafafa;--muted:#a1a1aa;--green:#39d98a;--red:#fb7185;--radius:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;color:inherit;font-weight:650}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.4}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+a{color:var(--bright)}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:30px;letter-spacing:-1px}
+h2{font-size:20px}
+h3{font-size:16px}
+small,.muted{color:var(--muted);font-size:13px}
+header{position:sticky;top:0;z-index:20;background:#09090bf5;backdrop-filter:blur(18px);border-bottom:1px solid #212124;padding:calc(15px + env(safe-area-inset-top)) 18px 15px}
+.header-inner{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:950;font-size:23px;letter-spacing:-1px;font-style:italic}
+.brand span{color:var(--orange)}
+.brand img{width:32px;height:32px;vertical-align:middle;margin-right:7px}
+main{max-width:1050px;margin:auto;padding:22px 16px calc(115px + env(safe-area-inset-bottom))}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:center;border-top:1px solid var(--line);background:#111113fa;backdrop-filter:blur(22px);z-index:30;padding:9px 3px calc(10px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:155px;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;min-height:48px}
+nav button.active{color:var(--orange)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px;overflow-wrap:anywhere}
+.hero{border-color:#633012;background:radial-gradient(ellipse at top right,#ff65002e,transparent 65%),var(--card);padding:22px}
+.hero h2{font-size:24px;margin:8px 0}
+.label{color:var(--orange);text-transform:uppercase;font-weight:750;font-size:11px;letter-spacing:1.8px;margin-bottom:8px}
+.section-title{color:var(--muted);font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;margin:25px 0 12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid .card{margin:0}
+.stat{font-size:27px;font-weight:800;letter-spacing:-1px}
+.primary,.secondary,.danger,.icon-btn{border-radius:12px;min-height:45px;padding:11px 15px}
+.primary{color:#130900;background:var(--orange)}
+.primary:hover{background:var(--bright)}
+.secondary,.icon-btn{background:var(--raised);border:1px solid #333338}
+.danger{background:#36191f;color:var(--red)}
+.full{width:100%;margin-top:12px}
+.compact{min-height:36px;padding:8px 11px;font-size:13px}
+input,textarea,select{display:block;width:100%;min-width:0;background:#0d0d0f;border:1px solid #36363b;border-radius:10px;color:var(--text);padding:12px;font-size:16px}
+textarea{min-height:82px;resize:vertical}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:12px;font-weight:600}
+label input,label select,label textarea{margin-top:5px}
+.badge{display:inline-block;padding:5px 10px;border-radius:8px;background:#35200f;color:#ff984e;font-size:12px;font-weight:700}
+.progress{height:7px;border-radius:12px;background:#333336;overflow:hidden;margin:15px 0}
+.progress div{height:100%;background:var(--orange)}
+.exercise{padding:15px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-bottom:9px}
+.exercise .actions{margin-top:12px}
+.empty{text-align:center;padding:32px 15px;color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line);font-size:13px}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#353538;border:1px solid #555;border-radius:12px;padding:13px 18px;max-width:90%;z-index:100;display:none}
+.rest{background:#38200e;border:1px solid #78401b;padding:13px;border-radius:13px;margin-bottom:15px}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--bright);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#print-area{display:none}
+@media(min-width:720px){main{padding:30px 25px 130px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.library-grid .exercise{margin:0}
+}
+@media print{@page{size:letter;margin:14mm}
+body{background:white;color:#111;font-family:Arial,sans-serif}
+header,nav,main,#toast{display:none!important}
+#print-area{display:block}
+#print-area h1{font-size:27px}
+#print-area h2{margin-top:22px;font-size:18px;border-bottom:2px solid #ff6500;padding-bottom:6px;break-after:avoid}
+#print-area th,#print-area td{color:#111;border:1px solid #bbb;font-size:9pt;padding:6px}
+#print-area tr{break-inside:avoid}
+}
+
+html{color-scheme:dark;scroll-padding:100px 0 120px}
+label,article,section{min-width:0}
+input[type=checkbox]{width:23px;height:23px;accent-color:var(--orange)}
+input[type=date]{appearance:none;min-height:48px;padding:10px 6px}
+[aria-pressed=true]{color:var(--bright)}
+[hidden]{display:none!important}
+#toast{pointer-events:none}
+.exercise{overflow-wrap:anywhere}
+.exercise img{width:100%;display:block;max-width:400px;border-radius:12px;margin-top:12px}
+.actions,.card h2,details p,.row+.card,h1,#return+.card{margin-top:12px}
+.rest,#return{position:sticky;top:calc(80px + env(safe-area-inset-top));z-index:2}
+.stat,#restTime{font-variant-numeric:tabular-nums}
+.summit{position:relative;isolation:isolate;overflow:hidden}
+.summit:before{content:"";position:absolute;inset:0 0 0 auto;width:min(52%,400px);z-index:-1;opacity:.42;
+background:repeating-linear-gradient(115deg,#ff7917 0 1px,transparent 1px 7px);
+clip-path:polygon(0 100%,40% 30%,49% 44%,76% 5%,100% 42%,100% 100%);
+mask-image:linear-gradient(240deg,black,transparent 75%)}
+@media(min-width:720px){.summit button{width:auto;min-width:220px}.summit h2{font-size:32px}}
+@media(max-width:390px){td,th{padding:8px 2px}.card{padding:14px}.grid3 input{padding:11px 6px}}
+@media print{html{color-scheme:light}td{overflow-wrap:anywhere}a,small{color:#333}p{white-space:pre-wrap}}
+</style><link rel="stylesheet" href="./coach.css"></head><body><header><div class="header-inner"><div class="brand"><img src="./icon.svg" alt="">VIOLA<span>APEX</span></div><span class="badge">Client</span></div></header><main id="app"><div class="card">Loading ViolaApex…</div></main><nav id="navigation"></nav><div id="toast" role="status"></div><div id="print-area"></div><dialog id="movementDialog"></dialog><script src="./storage.js"></script>
+<script src="./studio.js"></script>
+<script src="./classes.js"></script>
+<script src="./reviews.js"></script>
+<script src="./coach.js"></script>
+<script src="./portal.js"></script>
+<script src="./app.js"></script>
+</body></html>
