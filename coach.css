@@ -1,0 +1,83 @@
+/* ViolaApex coaching workspace */
+:root{--orange:#ff711c;--bright:#ff994f;--card:#171719;--line:#303033;--muted:#b3b3bc;--radius:16px}
+body{overflow-wrap:anywhere}
+button{transition:background-color .16s,transform .16s}
+button:hover:not(.primary,.danger,.active){background-color:#27272b}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--bright)}
+h1,.stat,#countdown{font-family:"Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;font-weight:850;line-height:1.1;letter-spacing:-.045em}
+h1{font-size:clamp(27px,4vw,38px);margin:10px 0 16px}
+.brand{white-space:nowrap}
+.header-inner{gap:6px}
+.header-inner .icon-btn{font-size:19px;line-height:1;padding:10px 12px}
+.header-inner .row{gap:6px;flex-wrap:nowrap}
+.section-title{margin-top:22px}
+.label{color:var(--bright)}
+.card,.exercise{box-shadow:0 4px 12px #0001}
+.card p,article p{white-space:pre-line}
+.card .row+label,details[open]>summary,form .row,form button,form .repeat,.card+label{margin-bottom:12px}
+label{margin-top:12px}
+details>summary{padding-block:6px}
+button+label{margin-top:16px}
+button.tile,.metric{text-align:left}
+.tile,.metric,.week button,.phase{color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:13px}
+.tile{display:flex;width:100%;gap:12px;align-items:center;justify-content:space-between;padding:15px;margin:9px 0;min-height:58px}
+.tile span,.tile b,.tile small{min-width:0;overflow-wrap:anywhere}
+.tile small,.metric small{display:block;font-weight:500;margin-top:4px}
+.tile:has(.avatar) span:nth-child(2){flex:1}
+.avatar{width:48px;height:48px;display:inline-grid;place-items:center;border-radius:50%;object-fit:cover;background:#3c271c;color:var(--bright);font-weight:800;flex-shrink:0}
+.week,.repeat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:14px 0}
+.week button,.repeat label{display:grid;justify-items:center;gap:5px;min-width:0;margin:0;padding:10px 0;font-size:17px;font-variant-numeric:tabular-nums}
+.week button small,.repeat label{font-size:12px}
+.week i{height:5px;width:5px;border-radius:50%}
+.week .dot{background:var(--orange)}
+.week button[aria-pressed=true]{background:var(--orange);color:#100a06;border-color:var(--orange)}
+.week button[aria-pressed=true] small{color:inherit}
+.week button[aria-pressed=true] .dot{background:#111}
+.summit{padding:21px}
+.summit .row{margin-top:18px}
+.summit h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-1px}
+.workspace>div,.grid button,.grid3 label,.controls button{min-width:0}
+.metric .stat{font-size:32px}
+.cycle{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin:12px 0}
+.phase{display:grid;gap:4px;padding:10px 2px;font-size:13px;border-top:3px solid #999;background:#202025}
+.phase small{font-size:11px}
+.p0{border-color:#48c894}.p1{border-color:#56aaff}.p2{border-color:var(--orange)}.p3{border-color:#ec5f61}.p4{border-color:#b685ef}
+.entry{border-top:1px solid var(--line);padding:5px 0}
+[draggable]{cursor:grab}
+.timer{background:linear-gradient(155deg,#24242a,#151517);border:1px solid var(--line);border-radius:20px;text-align:center;padding:18px 14px;margin-bottom:16px}
+.timer .label{margin-top:28px;color:#8edacc}
+.timer.work .label,.timer.work #countdown{color:var(--orange)}
+#countdown{font-size:clamp(50px,17vw,140px);font-variant-numeric:tabular-nums}
+.controls{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}
+.controls button{padding:14px 5px;font-size:16px}
+.tv nav,.tv header,.tv #toast{display:none!important}
+.tv main{max-width:1500px;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
+.tv .timer{background:transparent;border:0;margin:0}
+.tv .timer h1{font-size:clamp(30px,5vw,80px)}
+.tv #countdown{font-size:min(22vw,31vh)}
+.tv .tile{font-size:clamp(17px,2vw,32px)}
+.bar{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;align-items:center;font-size:12px}
+.bar b{text-align:right}
+.bar .progress{height:12px}
+.bodymap{display:block;width:220px;max-width:100%;margin:auto;fill:#5b5b62}
+.bodymap path{cursor:pointer;fill:#db6423;stroke:#100f0d;stroke-width:1}
+.bodymap path:hover,.bodymap path:focus{fill:#ffb175}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(90vw,500px)}
+dialog::backdrop{background:#000b}
+@media(min-width:760px){
+ .workspace{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}
+ .assignments{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ .week button{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px}
+}
+@media(max-width:370px){
+ .brand{font-size:18px}.brand img{width:26px;height:26px;margin-right:3px}
+ header{padding-inline:10px}.header-inner .compact{font-size:12px;padding-inline:6px}
+ .week{gap:3px}.grid>button{padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none;transform:none!important}}
+@media print{
+ .card{color:#111;background:white;box-shadow:none;border:0;padding:0}
+ .bar,.card p{break-inside:avoid}
+ .bar .progress div{background:#555;print-color-adjust:exact}
+ dialog{display:none}
+}
