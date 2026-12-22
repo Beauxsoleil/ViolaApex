@@ -1,5 +1,5 @@
 const prefix = "violaapex-" + self.registration.scope;
-const cacheName = prefix + "0.3.0-2";
+const cacheName = prefix + "0.3.1-1";
 const core = ["./","./index.html","./client.html","./coach.css","./storage.js","./studio.js","./classes.js","./reviews.js","./coach.js","./portal.js","./app.js","./manifest.webmanifest","./icon.svg",
   "./apple-touch-icon.png","./icon-192.png","./icon-512.png"];
 

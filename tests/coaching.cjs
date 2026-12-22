@@ -107,6 +107,20 @@ async function trainer(){
   const invalid=structuredClone(state);
   invalid.clients[0].id="unsafe'";
   assert.throws(()=>validateBackup(invalid));
+  const pkg=readTrainerPlan(JSON.parse(JSON.stringify(data)));
+  assert.throws(()=>readTrainerPlan({...pkg,kind:"viola-results-1"}));
+  assert.throws(()=>readTrainerPlan({...pkg,program:{...pkg.program,id:"wrong"}}));
+  const original=state;
+  const personal=addTrainerPlan(pkg,"",today());
+  validateBackup(personal);
+  assert.equal(personal.programs.length,original.programs.length+1);
+  assert.equal(personal.programs.at(-1).clientId,"");
+  assert.notEqual(personal.currentProgram,copy.id);
+  assert.notEqual(personal.workouts.at(-1).id,pkg.workouts.at(-1).id);
+  assert.equal(personal.history,original.history);
+  const assignedCopy=addTrainerPlan(pkg,c.id,today());
+  assert.equal(assignedCopy.programs.at(-1).clientId,c.id);
+  validateBackup(assignedCopy);
   return JSON.stringify(data);
 }
 async function athlete(){

@@ -195,6 +195,9 @@ function plansView(){
         ${state.programs.map(x=>`<option value="${x.id}" ${p===x?"selected":""}>${esc(x.name)} · ${esc(clientName(x.clientId))}</option>`).join("")}
       </select></label>
       <button class="secondary full" onclick="newProgram()">+ New Program</button>
+      <button class="primary full" onclick="$('planFile').click()">Import Plan</button>
+      <input hidden id="planFile" type="file" accept=".json,application/json" onchange="previewTrainerPlan(this)">
+      <div id="planPreview"></div>
     </section>
     ${p?`<section class="card">
       <div class="label">${esc(clientName(p.clientId))}</div><label>Program name<input value="${esc(p.name)}" onchange="program().name=this.value.trim()||'My Program';save();render()"></label>
@@ -726,7 +729,7 @@ function exportPDF(id) {
   window.print();
 }
 function settingsView() {
-  return `<div class="label">ViolaApex 0.3.0</div>
+  return `<div class="label">ViolaApex 0.3.1</div>
     <h1>Settings</h1>
     <div class="card">
     <h2>Trainer Information</h2>

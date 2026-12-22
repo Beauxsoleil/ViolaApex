@@ -93,3 +93,70 @@ async function receiveResults(file){
     save();render();
   }catch{alert("Invalid results or mismatched assignment. No sessions imported.")}
 }
+
+// Validate the package in isolation so it cannot reference existing programs.
+function readTrainerPlan(data){
+  const {program:p,workouts,videos}=data;
+  if(data.kind!=="viola-plan-1"||!Array.isArray(workouts)||!workouts.length||
+    !p.name.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(p.start)||datePlus(p.start,0)!==p.start||
+    workouts.some(w=>w.program!==p.id)||!Object.keys(videos).every(validKey))throw Error();
+  validateBackup({...coachDefaults(),version:1,currentProgram:p.id,programs:[p],workouts,
+    videos,active:null,trainer:"",credential:"",favorites:[],exercises:[],history:[]});
+  return data;
+}
+
+function addTrainerPlan(data,clientId,start){
+  if(athleteMode||(clientId&&!client(clientId))||!start||datePlus(start,0)!==start)throw Error();
+  const {program:source,workouts,videos}=data;
+  const {name,weeks,goal,notes,phases}=source;
+  const p={id:uid(),clientId,name,weeks,goal,notes,phases,start,sourceId:source.id};
+  const copies=workouts.map(w=>copySession(w,p.id,w.week));
+  const links={...state.videos};
+  for(const w of copies)for(const e of w.exercises){
+    const url=safeURL(videos[e.exerciseId]);
+    if(url&&!links[e.exerciseId])links[e.exerciseId]=url;
+  }
+  return {...state,programs:[...state.programs,p],workouts:[...state.workouts,...copies],
+    currentProgram:p.id,videos:links};
+}
+
+async function previewTrainerPlan(input){
+  const file=input.files[0];
+  if(!file)return;
+  input.value="";
+  const preview=$("planPreview");
+  preview.textContent='';
+  try{
+    const data=readTrainerPlan(JSON.parse(await file.text()));
+    if(!preview.isConnected)return;
+    const p=data.program;
+    preview.innerHTML=`<form><h2>${esc(p.name)}</h2>
+      <p>${p.weeks} weeks · ${data.workouts.length} workouts</p>
+      <label>Import for<select name="owner"><option value="">Personal</option>${selectRows(state.clients)}</select></label>
+      <label>Start date<input type="date" name="start" required value="${esc(p.start)}"></label>
+      <small>Adds a separate copy. Existing plans, history and saved video links stay in place.</small>
+      <button class="primary full">Add to Plans</button>
+      <button type="button" class="secondary full" onclick="$('planPreview').textContent=''">Cancel</button></form>`;
+    const form=preview.querySelector("form");
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      const {owner,start}=formValues(form);
+      if(state.programs.some(x=>x.sourceId===p.id&&(x.clientId||"")===owner)&&
+        !confirm("Already imported for this person. Add another copy?"))return;
+      document.body.inert=true;
+      try{
+        const next=addTrainerPlan(data,owner,start);
+        if(await save(next)){
+          state=next;
+          resetUndo();
+          go("plans");
+          toast("Plan imported");
+        }
+      }catch{alert("Check the start date and selected client.")}
+      finally{document.body.inert=false}
+    };
+    preview.scrollIntoView({block:"nearest"});
+  }catch{
+    alert("Choose a ViolaApex plan JSON file. Backups and results use separate import tools.");
+  }
+}
